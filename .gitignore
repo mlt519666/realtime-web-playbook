@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+*.sqlite*
+*.db
+*.pem
+*.key
+*.log
+.private/
+__pycache__/
