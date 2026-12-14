@@ -11,6 +11,9 @@ export class InputMailbox {
   offer(input, receivedAt) {
     if (!Number.isFinite(receivedAt) || !Number.isSafeInteger(input?.seq) || input.seq < 0 ||
         input.seq <= this.#seq || !Number.isFinite(input.x) || !Number.isFinite(input.y)) return false;
+    if (this.#latest && receivedAt - this.#latest.receivedAt >= this.maxAgeMs) {
+      this.#edges = { boost: false, fart: false };
+    }
     this.#seq = input.seq;
     this.#latest = { x: Math.max(-1, Math.min(1, input.x)), y: Math.max(-1, Math.min(1, input.y)), receivedAt };
     this.#edges.boost ||= input.boost === true;

@@ -31,3 +31,9 @@ test('a new round resets sequence but old-round frames never revive', () => {
   assert.equal(gate.accept({ roundId: 'a', seq: 101 }), false);
   assert.equal(gate.accept({ roundId: 'b', seq: -1 }), false);
 });
+test('a long gap cannot revive an unconsumed skill edge', () => {
+  const box = new InputMailbox({ maxAgeMs: 50 });
+  box.offer({ seq: 0, x: 1, y: 0, boost: true }, 100);
+  box.offer({ seq: 1, x: 0, y: 1 }, 151);
+  assert.deepEqual(box.consume(152), { x: 0, y: 1, boost: false, fart: false });
+});
